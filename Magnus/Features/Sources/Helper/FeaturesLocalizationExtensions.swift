@@ -94,6 +94,7 @@ class FeaturesLocalizedStrings {
     static let surveyStartButton = "SURVEY_START_BUTTON".localized
     static let surveyNextButton = "SURVEY_NEXT_BUTTON".localized
     static let surveyCompleteButton = "SURVEY_COMPLETE_BUTTON".localized
+    static let surveyStartWithDescriptionButton = "SURVEY_START_WITH_DESCRIPTION_BUTTON".localized
 
     static let quizStartButton = "QUIZ_START_BUTTON".localized
     static let quizNextButton = "QUIZ_NEXT_BUTTON".localized

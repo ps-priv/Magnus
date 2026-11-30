@@ -1,8 +1,9 @@
 import MagnusApplication
 import SwiftUI
 
-/// Wstęp do quizu: treść HTML z pola `description` z API.
-struct QuizDescriptionView: View {
+/// Wstęp (quiz, ankieta): treść HTML lub zwykły tekst z pola `description` z API.
+/// Bez własnego wcięcia poziomego – nadaje je miejsce użycia.
+struct HtmlDescriptionView: View {
     let html: String
 
     @State private var rendered: AttributedString?
@@ -19,7 +20,6 @@ struct QuizDescriptionView: View {
         }
         .tint(Color.novoNordiskBlue)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
         .task(id: html) {
             rendered = HtmlHelper.attributedString(
                 fromHTML: html,
@@ -49,14 +49,14 @@ private enum QuizDescriptionPreviewData {
 }
 
 #Preview("Krótki") {
-    QuizDescriptionView(html: QuizDescriptionPreviewData.short)
-        .padding(.vertical, 20)
+    HtmlDescriptionView(html: QuizDescriptionPreviewData.short)
+        .padding(20)
 }
 
 #Preview("Długi") {
     ScrollView {
-        QuizDescriptionView(html: QuizDescriptionPreviewData.long)
-            .padding(.vertical, 20)
+        HtmlDescriptionView(html: QuizDescriptionPreviewData.long)
+            .padding(20)
     }
 }
 
@@ -74,8 +74,8 @@ private enum QuizDescriptionPreviewData {
         .background(Color.novoNordiskLighGreyForPanelBackground)
 
         ScrollView {
-            QuizDescriptionView(html: QuizDescriptionPreviewData.long)
-                .padding(.vertical, 20)
+            HtmlDescriptionView(html: QuizDescriptionPreviewData.long)
+                .padding(20)
         }
 
         Text("Rozpocznij quiz")

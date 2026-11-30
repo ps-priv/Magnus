@@ -1,3 +1,4 @@
+import MagnusApplication
 import MagnusDomain
 import Foundation   
 import Combine
@@ -97,6 +98,9 @@ public class EventSurveyViewModel: ObservableObject {
 
             await MainActor.run {
                 survey = data
+                if introDescription != nil && currentQuestionNumber == 0 {
+                    buttonTitle = FeaturesLocalizedStrings.surveyStartWithDescriptionButton
+                }
                 isLoading = false
             }
         } catch {
@@ -110,6 +114,14 @@ public class EventSurveyViewModel: ObservableObject {
 
     public func getSurveyStatus() -> SurveyStatusEnum {
         return survey?.survey_status ?? .before
+    }
+
+    /// Wstęp z API – tylko dla aktywnej ankiety i opisu z widoczną treścią.
+    public var introDescription: String? {
+        guard getSurveyStatus() == .in_progress,
+              let description = survey?.description,
+              HtmlHelper.hasVisibleText(description) else { return nil }
+        return description
     }
 
     public func loadQuestionDetails(queryId: String) async {

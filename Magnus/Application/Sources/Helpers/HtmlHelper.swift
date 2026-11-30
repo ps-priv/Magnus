@@ -9,9 +9,19 @@ public enum HtmlHelper {
         return !plainText(fromHTML: html).isEmpty
     }
 
+    /// Czy treść zawiera znaczniki HTML (w przeciwnym razie to zwykły tekst z łamaniem linii).
+    public static func containsHTMLTags(_ text: String) -> Bool {
+        text.range(of: "<[a-zA-Z/][^>]*>", options: .regularExpression) != nil
+    }
+
     /// Tekst bez znaczników HTML – fallback, gdy parsowanie się nie uda.
+    /// Zwykły tekst (bez znaczników) zachowuje łamanie linii.
     public static func plainText(fromHTML html: String) -> String {
-        html.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        guard containsHTMLTags(html) else {
+            return html.replacingOccurrences(of: "\r\n", with: "\n")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return html.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
             .replacingOccurrences(of: "&nbsp;", with: " ")
             .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -24,8 +34,17 @@ public enum HtmlHelper {
                                         fontFamily: String,
                                         fontSize: CGFloat,
                                         colorHex: String) -> AttributedString? {
+        // Zwykły tekst: escapujemy znaki specjalne i zamieniamy nowe linie na <br>,
+        // bo parser HTML zamienia je na spacje.
+        let body = containsHTMLTags(html) ? html : html
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;")
+            .replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\n", with: "<br>")
         let styled = """
-        <style>body{font-family:'\(fontFamily)',-apple-system;font-size:\(Int(fontSize))px;color:#\(colorHex);}</style>\(html)
+        <style>body{font-family:'\(fontFamily)',-apple-system;font-size:\(Int(fontSize))px;color:#\(colorHex);}</style>\(body)
         """
         guard let data = styled.data(using: .utf8),
               let ns = try? NSMutableAttributedString(

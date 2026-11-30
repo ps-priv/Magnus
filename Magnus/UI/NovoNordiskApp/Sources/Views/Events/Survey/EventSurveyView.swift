@@ -96,7 +96,14 @@ struct EventSurveyView: View {
             } else {
                 switch viewModel.currentQuestionNumber {
                 case 0:
-                    EventSurveyStart(surveyStatus: viewModel.getSurveyStatus())
+                    if let introDescription = viewModel.introDescription {
+                        // Wstęp z API – przewijany, przycisk zostaje pod spodem
+                        ScrollView {
+                            EventSurveyStart(surveyStatus: viewModel.getSurveyStatus(), introDescription: introDescription)
+                        }
+                    } else {
+                        EventSurveyStart(surveyStatus: viewModel.getSurveyStatus())
+                    }
                 default:
                     if let questionDetails = viewModel.currentQuestionDetails {
                         EventSurveyQuestion(questionDetails: questionDetails) { answerData in

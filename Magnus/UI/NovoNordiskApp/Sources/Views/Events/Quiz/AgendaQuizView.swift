@@ -260,7 +260,8 @@ struct AgendaQuizView: View {
                             let _ = print("[QuizView] Rendering START screen")
                             // Show start screen (HTML description from API replaces the default welcome)
                             if let introDescription = viewModel.introDescription {
-                                QuizDescriptionView(html: introDescription)
+                                HtmlDescriptionView(html: introDescription)
+                                    .padding(.horizontal, 20)
                             } else {
                                 QuizStartView(totalQuestions: viewModel.totalQuestions)
                             }
