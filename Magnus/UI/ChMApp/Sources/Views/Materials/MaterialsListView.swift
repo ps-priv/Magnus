@@ -4,7 +4,7 @@ import MagnusFeatures
 struct MaterialsListView: View {
     @StateObject private var viewModel: MaterialsListViewModel
 
-    @State private var materialId: String = ""
+    private let materialId: String
 
     init(materialId: String) {
         _viewModel = StateObject(wrappedValue: MaterialsListViewModel())

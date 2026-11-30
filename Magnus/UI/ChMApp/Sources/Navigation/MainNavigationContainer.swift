@@ -119,8 +119,8 @@ struct MainNavigationContainer: View {
             EventDetailView(eventId: eventId)
         case let .eventQrCode(eventId):
             EventQrCodeView(eventId: eventId)
-        case .materialsList:
-            MaterialsListView(materialId: "")
+        case let .materialsList(materialId):
+            MaterialsListView(materialId: materialId)
         case let .materialDetail(materialId):
             MaterialDetailView(materialId: materialId)
         case .newsList:

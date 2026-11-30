@@ -74,7 +74,12 @@ class NavigationManager: ObservableObject {
         navigate(to: .newsInGroup(groupId: groupId))
     }
 
-    func navigateToMaterialPreview(materialUrl: String, fileType: FileTypeEnum) {
+    func navigateToMaterialPreview(materialUrl: String, fileType: FileTypeEnum, materialId: String? = nil) {
+        // Z listy materiałów: zapamiętaj podglądany materiał, żeby po powrocie
+        // lista otworzyła się na jego zakładce („Ogólne” / „Do wydarzenia”).
+        if let materialId, case .materialsList = currentScreen {
+            currentScreen = .materialsList(materialId: materialId)
+        }
         navigate(to: .materialPreview(materialUrl: materialUrl, fileType: fileType))
     }
 

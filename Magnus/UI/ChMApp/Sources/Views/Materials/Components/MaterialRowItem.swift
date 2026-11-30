@@ -17,7 +17,7 @@ struct MaterialRowItem: View {
         Button(action: {
             if !material.link.isEmpty {
                 navigationManager.navigateToMaterialPreview(
-                    materialUrl: material.link, fileType: material.file_type)
+                    materialUrl: material.link, fileType: material.file_type, materialId: material.id)
             }
         }) {
             HStack(alignment: .top) {
