@@ -15,7 +15,7 @@ struct ClickableTextView: View {
                         }
                     }) {
                         Text(component.text)
-                            .foregroundColor(.blue)
+                            .foregroundColor(Color.novoNordiskBlue)
                             .underline()
                     }
                     .buttonStyle(PlainButtonStyle())

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Color {
-    /// Novo Nordisk primary brand color #001965
+    /// Novo Nordisk primary brand color #00008E
     static let novoNordiskBlue = Color("NovoNordiskBlue")
     static let novoNordiskSelectedLightBlue = Color("NovoNordiskSelectedLightBlue")
     static let novoNordiskGreyButton = Color("NovoNordiskGreyButton")

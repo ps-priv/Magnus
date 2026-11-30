@@ -127,7 +127,7 @@ struct NewsEditView: View {
                         color: Color.white
                     )
                     .frame(width: 50, height: 50)
-                    .background(Color.blue)
+                    .background(Color.novoNordiskBlue)
                     .clipShape(Circle())
                     .padding(.trailing, 5)
                 }),
